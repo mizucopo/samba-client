@@ -7,13 +7,11 @@
         "format": "text"
       }
     ],
-    "locks": [
-    ]
+    "locks": []
   },
   "publication": {
     "release_tag": "{version}",
     "github_release": true,
-
     "release_paths": ["version", "Dockerfile"],
     "latest_image": "extended",
     "images": [
