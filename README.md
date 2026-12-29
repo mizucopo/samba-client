@@ -1,42 +1,32 @@
 # SambaClient
 
-このリポジトリでは、Sambaの設定をテストするためのDockerイメージを提供します。
-smbclientコマンドで指定のサーバに接続する試験環境が必要な時に利用できます。
-このコンテナはAlpine Linuxベースで、smbclientのみをインストールしています。
+Samba サーバーの接続や設定を確認したいときに使う、Alpine Linux ベースの `smbclient` Docker イメージです。
 
 ## 必要環境
-- Docker がインストールされた環境
 
-## イメージの取得
-Docker Hubから最新版を取得する場合は次のコマンドを実行します。
+Docker（Linux AMD64 / ARM64 イメージ）。接続試験時にはアクセス可能な Samba サーバーと利用者の認証情報が必要です。
+
+## イメージの取得と実行
+
 ```sh
 docker pull mizucopo/samba-client:latest
-```
-
-## ビルド
-```sh
-docker build -t mizucopo/samba-client:latest .
-```
-
-## 実行
-```sh
 docker run --rm -it mizucopo/samba-client:latest
 ```
 
-## 使用例
-以下はローカル環境でsmbclientを使って接続を試す例です。
+コンテナ内で、接続先・共有名・ユーザー名を実際の値に置き換えて実行します。パスワードは対話で入力してください。
+
 ```sh
-smbclient //192.168.1.21/homes -U mizu
+smbclient //server.example/share -U username
 ```
 
-## 運用ドキュメント
+サーバーに接続せず、クライアントの導入だけを確認することもできます。
 
-- [コントリビューションとリリース分類](CONTRIBUTING.md)
+```sh
+docker run --rm --network none mizucopo/samba-client:latest smbclient --version
+```
+
+## 文書索引
+
+- [開発・品質確認](docs/development.md)
 - [採番・公開と復旧手順](docs/release.md)
-- [Docker build context](docs/docker-build-context.md)
-- [ドメイン用語](docs/agents/domain.md)
-- [Issue運用](docs/agents/issue-tracker.md)
-- [トリアージラベル](docs/agents/triage-labels.md)
-
-## ライセンス
-このプロジェクトは [MIT License](LICENSE) のもとで公開しています。
+- [MIT ライセンス](LICENSE)
